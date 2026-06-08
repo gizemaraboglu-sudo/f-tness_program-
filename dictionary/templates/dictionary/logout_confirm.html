@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çıkış Yap | FitFlow Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-orange: #FF6600;
+            --cyber-dark: #030303;
+        }
+
+        body {
+            background-color: var(--cyber-dark);
+            color: #f3f4f6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Sayfanın kaymasını engeller */
+            min-height: 100vh;
+        }
+
+        /* 3D Siber Uzay Izgarası */
+        .cyber-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 102, 0, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 102, 0, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center;
+            mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 90%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Akıcı Arka Plan Plazma Esnekliği */
+        .plasma-bg {
+            position: fixed;
+            top: 50%; left: 50%; 
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(255, 102, 0, 0.08) 0%, transparent 60%);
+            filter: blur(100px);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse-plasma 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse-plasma {
+            0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        /* Merkezdeki God-Tier Kart */
+        .god-card {
+            background: linear-gradient(135deg, rgba(18, 18, 22, 0.85) 0%, rgba(8, 8, 10, 0.95) 100%);
+            border: 1px solid rgba(255, 102, 0, 0.2);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03),
+                inset 0 0 30px rgba(255, 102, 0, 0.05);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Asimetrik Dinamik Çıkış Butonu */
+        .btn-god-mode {
+            background: linear-gradient(135deg, #FF6600 0%, #E64A00 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 25px rgba(255, 102, 0, 0.45);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .btn-god-mode:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 0 40px #FF6600;
+            filter: brightness(1.15);
+        }
+
+        /* İptal Butonu Stili */
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+
+    <div class="cyber-grid"></div>
+    <div class="plasma-bg"></div>
+
+    <div class="god-card p-10 md:p-14 rounded-[35px] text-center max-w-lg w-full mx-4 relative overflow-hidden">
+        
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#FF6600] to-transparent opacity-70"></div>
+
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-[#FF6600]/10 border border-[#FF6600]/30 flex items-center justify-center text-4xl text-[#FF6600] mb-8 shadow-[0_0_30px_rgba(255,102,0,0.2)] animate-pulse">
+            <span style="filter: drop-shadow(0 0 10px #FF6600);">🔌</span>
+        </div>
+
+        <h2 class="text-3xl font-black uppercase tracking-tight text-white mb-3">Sistemden Çıkış</h2>
+        <p class="text-[#FF6600] text-sm font-mono mb-10 tracking-wide">// OTURUMU KAPATMAK İSTEDİĞİNİZE EMİN MİSİNİZ?</p>
+
+        <form method="POST" action="{% url 'logout_action' %}" class="flex flex-col sm:flex-row gap-4 justify-center">
+            {% csrf_token %}
+            
+            <a href="{% url 'terminal_page' %}" class="btn-outline text-white/60 font-bold px-8 py-3.5 rounded-2xl uppercase tracking-widest text-xs flex items-center justify-center font-mono">
+                İptal Et
+            </a>
+            
+            <button type="submit" class="btn-god-mode text-black font-black px-8 py-3.5 rounded-2xl uppercase tracking-widest text-xs flex items-center justify-center gap-2 font-mono">
+                <span>➔</span> Evet, Çıkış Yap
+            </button>
+            
+        </form>
+    </div>
+
+</body>
+</html>

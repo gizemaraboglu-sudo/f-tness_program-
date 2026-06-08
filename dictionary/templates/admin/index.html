@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow Elite | Neo-Yönetim Terminali v4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;700;800&family=JetBrains+Mono:wght=400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-orange: #FF6600;
+            --neon-glow: rgba(255, 102, 0, 0.4);
+            --cyber-dark: #030303;
+            --charcoal-matrix: #0d0d0f;
+            --glass-base: rgba(13, 13, 15, 0.7);
+        }
+
+        body {
+            background-color: var(--cyber-dark);
+            color: #f3f4f6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 3D Siber Uzay Izgarası */
+        .cyber-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 102, 0, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 102, 0, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center;
+            mask-image: radial-gradient(circle at 60% 40%, black 30%, transparent 80%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Akıcı Arka Plan Plazma Esnekliği */
+        .plasma-bg {
+            position: fixed;
+            top: -20%; right: -10%; width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(255, 102, 0, 0.08) 0%, transparent 70%);
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse-plasma 8s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse-plasma {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+            100% { transform: scale(1.2) translate(-50px, 50px); opacity: 0.9; }
+        }
+
+        /* Sol Sidebar Premium Mat Parlaklık */
+        .sidebar-premium {
+            background: linear-gradient(180deg, #070709 0%, #020203 100%);
+            border-right: 1px solid rgba(255, 102, 0, 0.12);
+            backdrop-filter: blur(30px);
+            z-index: 10;
+        }
+
+        /* God-Tier Kart Mimarisi (Manyetik Çerçeveli) */
+        .god-card {
+            background: linear-gradient(135deg, rgba(18, 18, 22, 0.85) 0%, rgba(8, 8, 10, 0.95) 100%);
+            border: 1px solid rgba(255, 102, 0, 0.15);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03),
+                inset 0 0 20px rgba(255, 102, 0, 0.01);
+            backdrop-filter: blur(20px);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            position: relative;
+        }
+
+        .god-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: inherit;
+            background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255, 102, 0, 0.12), transparent 40%);
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .god-card:hover::before { opacity: 1; }
+
+        .god-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--neon-orange);
+            box-shadow: 
+                0 0 40px rgba(255, 102, 0, 0.25),
+                0 30px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Gerçek Neon Işıma Yapan İlerleme Çubukları */
+        .neon-bar {
+            position: relative;
+            overflow: hidden;
+        }
+        .neon-bar::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2.5s infinite linear;
+        }
+        @keyframes shimmer { 100% { left: 100%; } }
+
+        /* Asimetrik Dinamik Sağ Üst Aksiyon Butonu */
+        .btn-god-mode {
+            background: linear-gradient(135deg, #FF6600 0%, #E64A00 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 25px rgba(255, 102, 0, 0.45);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .btn-god-mode:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 0 40px #FF6600;
+            filter: brightness(1.15);
+        }
+
+        /* Özel Kaydırma Çubuğu (Scrollbar) */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #030303; }
+        ::-webkit-scrollbar-thumb { background: #1a1a22; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon-orange); }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-grid"></div>
+    <div class="plasma-bg"></div>
+    <canvas id="particle-canvas" class="fixed top-0 left-0 w-full height-full pointer-events-none opacity-40 z-0"></canvas>
+
+    <div class="relative flex min-height-100vh z-10">
+        
+        <aside class="w-72 sidebar-premium p-8 flex flex-col justify-between shrink-0 min-h-screen">
+            <div class="space-y-12">
+                <div class="relative group">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 bg-orange-600/10 rounded-full blur-xl animate-pulse"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[#FF6600] to-red-600 rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(255,102,0,0.4)]">
+                            <span class="text-black font-black text-2xl italic tracking-tighter">F</span>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-black uppercase tracking-tight text-white leading-none">FitFlow <span class="text-[#FF6600]">Elite</span></h2>
+                            <p class="text-[9px] text-white/30 font-mono tracking-[0.25em] uppercase mt-1">Control Terminal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="space-y-10">
+                    <div>
+                        <p class="text-[10px] text-white/20 font-bold uppercase tracking-[0.3em] mb-4 font-mono">// Kılavuz</p>
+                        <a href="/admin/" class="group flex items-center justify-between text-sm font-medium text-white/50 hover:text-white transition-all py-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-white/20 group-hover:text-[#FF6600] transition font-mono">01.</span> Ana Panel
+                            </div>
+                            <span class="text-[10px] font-mono opacity-0 group-hover:opacity-100 text-[#FF6600] transition-all">SYS_MAIN</span>
+                        </a>
+                    </div>
+                    
+                    <div>
+                        <p class="text-[10px] text-white/20 font-bold uppercase tracking-[0.3em] mb-4 font-mono">// Analitik Veri</p>
+                        <a href="/raporlar/" class="group flex items-center justify-between text-sm font-medium text-white/50 hover:text-white transition-all py-2">
+                            <div class="flex items-center gap-3">
+                                <span class="text-white/20 group-hover:text-[#FF6600] transition font-mono">02.</span> Raporlar & Grafik
+                            </div>
+                            <span class="text-[10px] font-mono bg-white/5 text-white/60 px-2 py-0.5 rounded text-[9px]">LIVE</span>
+                        </a>
+                    </div>
+
+                    <div>
+                        <p class="text-[10px] text-white/20 font-bold uppercase tracking-[0.3em] mb-4 font-mono">// Altyapı</p>
+                        <a href="/admin/" class="group flex items-center justify-between text-sm font-bold text-[#FF6600] bg-gradient-to-r from-[#FF6600]/10 to-transparent px-4 py-3 rounded-xl border-l-2 border-[#FF6600]">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono">03.</span> Kontrol Merkezi
+                            </div>
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#FF6600] animate-ping"></span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="border-t border-white/5 pt-6">
+                <a href="{% url 'logout_confirm' %}" class="group flex items-center gap-3 text-xs font-bold text-white/30 hover:text-red-500 transition-all uppercase tracking-widest font-mono">
+                    <span class="group-hover:translate-x-1 transition-transform">➔</span> Güvenli Çıkış
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 p-12 flex flex-col justify-between min-h-screen">
+            
+            <div>
+                <div class="flex justify-between items-center mb-16">
+                    <div class="font-mono text-xs text-white/20 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#FF6600] animate-pulse"></span>
+                        <span>NODE_CORE_CONNECTED // ADDR: 127.0.0.1</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-6">
+                        <div class="bg-white/[0.02] backdrop-blur-md border border-white/10 px-5 py-2.5 rounded-2xl flex items-center gap-3 shadow-inner">
+                            <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#FF6600] to-yellow-500 flex items-center justify-center font-black text-xs text-black">
+                                G
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs font-bold text-white/90 leading-none">Gizem (Yönetici)</p>
+                                <p class="text-[8px] font-mono text-emerald-400 uppercase tracking-wider mt-0.5">Root_Auth</p>
+                            </div>
+                            <span class="bg-[#FF6600]/10 text-[#FF6600] text-[8px] font-black px-2 py-0.5 rounded font-mono">ADMIN</span>
+                        </div>
+                        
+                        <button onclick="window.location.href='/raporlar/';" class="btn-god-mode text-black text-xs font-black px-7 py-3.5 rounded-2xl uppercase tracking-widest flex items-center gap-2">
+                            <span>📊</span> Rapor Moduna Geç
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-14 relative">
+                    <div class="absolute -left-12 top-0 w-1 h-16 bg-[#FF6600] shadow-[0_0_20px_#FF6600]"></div>
+                    <h1 class="text-5xl font-black uppercase tracking-tight text-white font-sans">Sistem Modülleri</h1>
+                    <p class="text-white/40 text-xs font-mono mt-2 tracking-wide">// SİSTEM ALTYAPI KATMANI VE HIZLI ERİŞİM MATRİSİ</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <div onclick="window.location.href='/admin/dictionary/fituser/add/';" class="god-card p-8 rounded-[35px] group cursor-pointer">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FF6600]/10 border border-[#FF6600]/20 flex items-center justify-center text-2xl text-[#FF6600] shadow-[0_0_20px_rgba(255,102,0,0.1)] group-hover:bg-[#FF6600] group-hover:text-black transition-all duration-300">
+                                ⚛
+                            </div>
+                            <span class="text-white/10 group-hover:text-[#FF6600] transition-colors font-mono text-xs">01//</span>
+                        </div>
+                        <h3 class="text-lg font-bold uppercase tracking-wide text-white mb-2 group-hover:text-[#FF6600] transition-colors">Kullanıcı Ekle</h3>
+                        <p class="text-white/40 text-xs leading-relaxed mb-6">Sisteme gerçek zamanlı, kriptografik yeni kullanıcı kimliği tanımlayın.</p>
+                        <div class="h-1 w-12 bg-[#FF6600]/20 rounded-full group-hover:w-full transition-all duration-500 neon-bar">
+                            <div class="h-full bg-[#FF6600]"></div>
+                        </div>
+                    </div>
+
+                    <div onclick="window.location.href='/admin/dictionary/fituser/';" class="god-card p-8 rounded-[35px] group cursor-pointer">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FF6600]/10 border border-[#FF6600]/20 flex items-center justify-center text-2xl text-[#FF6600] group-hover:bg-[#FF6600] group-hover:text-black transition-all duration-300">
+                                🎛
+                            </div>
+                            <span class="text-white/10 group-hover:text-[#FF6600] transition-colors font-mono text-xs">02//</span>
+                        </div>
+                        <h3 class="text-lg font-bold uppercase tracking-wide text-white mb-2 group-hover:text-[#FF6600] transition-colors">Kullanıcıları Yönet</h3>
+                        <p class="text-white/40 text-xs leading-relaxed mb-6">Aktif havuzdaki verileri denetleyin, yetki ağacını manipüle edin.</p>
+                        <div class="h-1 w-12 bg-[#FF6600]/20 rounded-full group-hover:w-full transition-all duration-500 neon-bar">
+                            <div class="h-full bg-[#FF6600]"></div>
+                        </div>
+                    </div>
+
+                    <div onclick="window.location.href='/admin/auth/group/';" class="god-card p-8 rounded-[35px] group cursor-pointer">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FF6600]/10 border border-[#FF6600]/20 flex items-center justify-center text-2xl text-[#FF6600] group-hover:bg-[#FF6600] group-hover:text-black transition-all duration-300">
+                                🔱
+                            </div>
+                            <span class="text-white/10 group-hover:text-[#FF6600] transition-colors font-mono text-xs">03//</span>
+                        </div>
+                        <h3 class="text-lg font-bold uppercase tracking-wide text-white mb-2 group-hover:text-[#FF6600] transition-colors">Gruplar & Yetkiler</h3>
+                        <p class="text-white/40 text-xs leading-relaxed mb-6">Rol tabanlı erişim kontrol matrislerini (RBAC) konfigüre edin.</p>
+                        <div class="h-1 w-12 bg-[#FF6600]/20 rounded-full group-hover:w-full transition-all duration-500 neon-bar">
+                            <div class="h-full bg-[#FF6600]"></div>
+                        </div>
+                    </div>
+
+                    <div onclick="window.location.href='/sistem-loglari/';" class="god-card p-8 rounded-[35px] group cursor-pointer">
+    <div class="flex justify-between items-start mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-[#FF6600]/10 border border-[#FF6600]/20 flex items-center justify-center text-2xl text-[#FF6600] group-hover:bg-[#FF6600] group-hover:text-black transition-all duration-300">
+            📜
+        </div>
+        <span class="text-white/10 group-hover:text-[#FF6600] transition-colors font-mono text-xs">04//</span>
+    </div>
+    <h3 class="text-lg font-bold uppercase tracking-wide text-white mb-2 group-hover:text-[#FF6600] transition-colors">Sistem İşaretleri</h3>
+    <p class="text-white/40 text-xs leading-relaxed mb-6">İşlem kayıt günlüklerini (Log) ve çekirdek hareketlerini izleyin.</p>
+    <div class="h-1 w-12 bg-[#FF6600]/20 rounded-full group-hover:w-full transition-all duration-500 neon-bar">
+        <div class="h-full bg-[#FF6600]"></div>
+    </div>
+</div>
+
+                </div>
+            </div>
+
+            <div class="mt-20 relative">
+                <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-[#FF6600]/30 via-white/5 to-transparent"></div>
+                <div class="pt-8 flex flex-col gap-2">
+                    <span class="text-xs font-mono font-bold tracking-[0.25em] text-[#FF6600] uppercase">Sistem Veri Tabanları</span>
+                    <span class="text-[11px] font-mono text-white/20 tracking-wide">>> Orijinal Django veritabanı tablolarınız ve yönetim şablonlarınız bu güvenli alanın altında dinamik olarak haritalanmaktadır.</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Kartlar İçin 3D Manyetik Fare Takip Algoritması
+        const cards = document.querySelectorAll('.god-card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        // Arka Plan Matrix Parçacık Akışı
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * -0.5 - 0.1;
+                this.alpha = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 102, 0, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 60; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>

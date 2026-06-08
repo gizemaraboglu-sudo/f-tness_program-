@@ -1,0 +1,164 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block content %}
+<div class="min-h-screen flex text-gray-100 bg-[#090b0e] w-full" style="min-height: 100vh;">
+    
+    <div class="w-64 bg-[#11141a] flex flex-col justify-between p-6 border-r border-[#1f242e] h-screen sticky top-0 shrink-0 z-20">
+        <div>
+            <div class="mb-10 p-1">
+                <h1 class="text-2xl font-black italic tracking-tighter text-[#ff5722]">
+                    <i class="fa-solid fa-bolt-lightning mr-1"></i>FitFlow Elite
+                </h1>
+                <p class="text-[9px] font-bold uppercase tracking-[0.3em] text-gray-500 mt-1">Control Terminal</p>
+            </div>
+            <nav class="space-y-2">
+                <p class="text-[10px] uppercase font-black text-gray-500 tracking-wider px-2">Navigasyon</p>
+                <a href="/admin/" class="flex items-center space-x-3 text-gray-400 hover:text-[#ff5722] hover:bg-orange-50/5 px-4 py-3 rounded-2xl font-bold transition-all w-full text-left">
+                    <i class="fa-solid fa-arrow-left text-lg"></i>
+                    <span>Ana Panele Dön</span>
+                </a>
+            </nav>
+        </div>
+        <div>
+            <p class="text-[10px] text-gray-600 font-bold">>> LİSTELEME MODU</p>
+        </div>
+    </div>
+
+    <div class="flex-1 p-8 overflow-y-auto h-screen">
+        
+        <div class="bg-[#11141a] border border-[#1f242e] rounded-[24px] p-6 mb-8 flex justify-between items-center w-full">
+            <div>
+                <span class="text-[10px] font-black text-[#ff5722] uppercase tracking-widest">Kontrol Odası / Yönetim</span>
+                <h2 class="text-3xl font-black italic tracking-tight text-white mt-1">
+                    {{ cl.opts.verbose_name_plural|capfirst }} Listesi
+                </h2>
+            </div>
+            <div>
+                {% block object-tools %}
+                    {% if has_add_permission %}
+                        <a href="{% url cl.opts|admin_urlname:'add' %}" class="bg-[#ff5722] hover:bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-5 py-3 rounded-xl shadow-md transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Yeni Ekle
+                        </a>
+                    {% endif %}
+                {% endblock %}
+            </div>
+        </div>
+
+        <div id="changelist" class="w-full">
+            
+            {% if cl.search_fields %}
+            <div class="mb-6 bg-[#11141a] border border-[#1f242e] p-4 rounded-[20px]">
+                <form id="changelist-search" method="get" class="flex gap-3">
+                    <input type="text" name="q" value="{{ cl.query }}" class="bg-[#1c212c] border border-[#2e3748] text-white rounded-xl px-4 py-2 w-full max-w-md font-semibold focus:outline-none focus:border-[#ff5722]" placeholder="Ara...">
+                    <input type="submit" value="Ara" class="bg-[#ff5722] text-white font-black px-6 py-2 rounded-xl cursor-pointer hover:bg-orange-600 transition-colors">
+                </form>
+            </div>
+            {% endif %}
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="mb-4 p-4 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-xl text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+
+            <form id="changelist-form" method="post" novalidate>
+                {% csrf_token %}
+
+                {% if action_form and cl.show_admin_actions %}
+                <div class="mb-4 bg-[#11141a] border border-[#1f242e] p-4 rounded-xl flex items-center gap-3 text-sm font-bold text-gray-400">
+                    <span>Eylem:</span>
+                    <select id="action-select" name="action" class="bg-[#1c212c] border border-[#2e3748] text-white p-2 rounded-lg font-semibold focus:outline-none focus:border-[#ff5722]">
+                        <option value="" selected>---------</option>
+                        <option value="hizli_sil">Seçilenleri Sil</option>
+                    </select>
+                    <button type="button" onclick="submitDeleteAction();" class="bg-red-600 hover:bg-red-700 text-white font-black px-4 py-2 rounded-lg text-xs uppercase tracking-wider transition-colors">Çalıştır</button>
+                </div>
+                {% endif %}
+
+                <div class="bg-[#11141a] border border-[#1f242e] rounded-[24px] overflow-hidden shadow-xl">
+                    <style>
+                        table { width: 100%; border-collapse: collapse; }
+                        th { background: #181d26; color: #94a3b8; text-transform: uppercase; font-size: 11px; font-weight: 900; padding: 16px 20px; text-align: left; }
+                        /* LİSTEDEKİ EMAİL YAZILARI PARLAK BEYAZ YAPILDI */
+                        td, td a, .field-email a, .field-email, .field-email span { color: #ffffff !important; font-weight: 700 !important; font-size: 14px !important; text-decoration: none !important; }
+                        td { padding: 16px 20px; border-bottom: 1px solid #1f242e; }
+                        tr:hover td { background: #161b24; }
+                        td a:hover { color: #ff5722 !important; }
+                        .action-checkbox { width: 40px; }
+                        input[type="checkbox"] { accent-color: #ff5722; width: 16px; height: 16px; cursor: pointer; }
+                    </style>
+                    
+                    {% result_list cl %}
+                </div>
+
+                {% block paginator %}
+                    <div class="mt-4 text-xs font-bold text-gray-500 bg-[#11141a] border border-[#1f242e] p-4 rounded-xl">
+                        {{ cl.result_count }} adet veri listeleniyor.
+                    </div>
+                {% endblock %}
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<div id="confirm-popup" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 transition-all duration-300">
+    <div class="bg-[#141414] border border-orange-500/30 p-8 rounded-[24px] max-w-sm w-full text-center shadow-[0_0_50px_rgba(255,87,34,0.1)]">
+        <div class="w-16 h-16 bg-orange-500/10 text-[#ff5722] rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+            <i class="fa-solid fa-circle-question"></i>
+        </div>
+        <h3 class="text-xl font-black text-white tracking-tight">Emin misiniz?</h3>
+        <p class="text-xs text-gray-400 mt-2 font-medium">Seçtiğiniz kullanıcıları silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>
+        <div class="mt-6 flex gap-3 justify-center">
+            <button type="button" onclick="closeConfirmPopup();" class="bg-[#1c212c] border border-[#2e3748] text-gray-400 font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl hover:bg-[#252b39] transition-colors">İptal</button>
+            <button type="button" onclick="confirmAndDelete();" class="bg-red-600 hover:bg-red-700 text-white font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-md transition-colors">Evet, Sil</button>
+        </div>
+    </div>
+</div>
+
+<div id="delete-popup" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 transition-all duration-300">
+    <div class="bg-[#141414] border-2 border-red-500/30 p-8 rounded-[24px] max-w-sm w-full text-center shadow-[0_0_50px_rgba(239,68,68,0.15)]">
+        <div class="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 animate-pulse">
+            <i class="fa-solid fa-trash-can"></i>
+        </div>
+        <h3 class="text-xl font-black text-white tracking-tight">Veriler Siliniyor</h3>
+        <p class="text-xs text-gray-400 mt-2 font-medium">Seçtiğiniz kullanıcılar veritabanından kalıcı olarak temizleniyor. Lütfen bekleyin...</p>
+        <div class="mt-5 flex justify-center">
+            <i class="fa-solid fa-circle-notch text-[#ff5722] text-2xl animate-spin"></i>
+        </div>
+    </div>
+</div>
+
+<script>
+    function submitDeleteAction() {
+        const form = document.getElementById('changelist-form');
+        const actionSelect = document.getElementById('action-select');
+        
+        if (!actionSelect || actionSelect.value !== 'hizli_sil') {
+            form.submit();
+            return;
+        }
+
+        const checkedBoxes = form.querySelectorAll('input[name="_selected_action"]:checked');
+        if (checkedBoxes.length === 0) {
+            alert('Lütfen silmek istediğiniz kullanıcıları sol taraftan seçin.');
+            return;
+        }
+
+        document.getElementById('confirm-popup').classList.remove('hidden');
+    }
+
+    function closeConfirmPopup() {
+        document.getElementById('confirm-popup').classList.add('hidden');
+    }
+
+    function confirmAndDelete() {
+        document.getElementById('confirm-popup').classList.add('hidden');
+        document.getElementById('delete-popup').classList.remove('hidden');
+        document.getElementById('changelist-form').submit();
+    }
+</script>
+{% endblock %}

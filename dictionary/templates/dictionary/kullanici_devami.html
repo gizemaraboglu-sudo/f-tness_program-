@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow Elite | Kontrol Paneli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #FF6600; --bg: #0b0b0b; }
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        .bg-image {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.1; z-index: -2;
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(255, 102, 0, 0.3);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-image"></div>
+
+    <nav class="p-8 max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-[#FF6600] rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(255,102,0,0.4)]">
+                <span class="text-black font-black text-2xl italic">F</span>
+            </div>
+            <h1 class="text-xl font-black tracking-tighter uppercase">FITFLOW <span class="text-white/40">DASHBOARD</span></h1>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-8 pt-10 pb-24 animate__animated animate__fadeIn">
+        <div class="mb-16 text-center">
+            <h2 class="text-4xl md:text-5xl font-black italic tracking-tighter uppercase mb-4">TEKRAR HOŞ GELDİN, <span class="text-[#FF6600]">{{ request.user.username|default:"ŞAMPİYON" }}</span></h2>
+            <p class="text-white/40 font-mono text-sm tracking-widest">>> SİSTEM DURUMU: AKTİF // VERİLER YÜKLENDİ</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <a href="{% url 'plan_detay' %}" class="block">
+                <div class="bg-[#111] p-10 rounded-[40px] border-2 border-[#FF6600]/50 card-hover group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#FF6600]/10 rounded-full blur-3xl -mr-10 -mt-10 transition-all group-hover:bg-[#FF6600]/20"></div>
+                    <h3 class="text-[#FF6600] text-3xl font-black mb-4 uppercase tracking-wider flex items-center gap-3">
+                        🎯 PLANIM
+                    </h3>
+                    <p class="text-white/60 text-lg leading-relaxed">Aktif egzersiz protokolünü, günlük beslenme programını ve HIIT sayaçlarını görüntüle.</p>
+                </div>
+            </a>
+
+            <a href="{% url 'ilerlemeler_sayfasi' %}" class="block">
+                <div class="bg-[#111] p-10 rounded-[40px] border-2 border-white/10 card-hover group">
+                    <h3 class="text-white text-3xl font-black mb-4 uppercase tracking-wider flex items-center gap-3 group-hover:text-[#FF6600] transition-colors">
+                        📈 İLERLEMELERİM
+                    </h3>
+                    <p class="text-white/60 text-lg leading-relaxed">Kilo değişim grafiklerini, başarı oranını ve tamamlanan antrenman geçmişini analiz et.</p>
+                </div>
+            </a>
+
+            <a href="{% url 'profil_sayfasi' %}" class="block">
+                <div class="bg-[#111] p-10 rounded-[40px] border-2 border-white/10 card-hover group">
+                    <h3 class="text-white text-3xl font-black mb-4 uppercase tracking-wider flex items-center gap-3 group-hover:text-[#FF6600] transition-colors">
+                        👤 PROFİLİM
+                    </h3>
+                    <p class="text-white/60 text-lg leading-relaxed">Güncel boy, kilo, hedef ve aktivite düzeyi verilerini güncelle. Hesap ayarlarını yönet.</p>
+                </div>
+            </a>
+
+            <a href="{% url 'sorun_bildir_sayfasi' %}" class="block">
+                <div class="bg-[#111] p-10 rounded-[40px] border-2 border-white/10 card-hover group">
+                    <h3 class="text-white text-3xl font-black mb-4 uppercase tracking-wider flex items-center gap-3 group-hover:text-red-500 transition-colors">
+                        ⚠️ SORUN BİLDİR
+                    </h3>
+                    <p class="text-white/60 text-lg leading-relaxed">Sistemde bir hata mı var? Veya diyet planında değişiklik mi istiyorsun? Bize hemen ilet.</p>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>

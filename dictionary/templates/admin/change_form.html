@@ -1,0 +1,150 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_modify %}
+
+{% block content %}
+<div class="min-h-screen flex text-gray-100 bg-[#090b0e] w-full" style="min-height: 100vh;">
+    
+    <div class="w-64 bg-[#11141a] flex flex-col justify-between p-6 border-r border-[#1f242e] h-screen sticky top-0 shrink-0 z-20">
+        <div>
+            <div class="mb-10 p-1">
+                <h1 class="text-2xl font-black italic tracking-tighter text-[#ff5722]">
+                    <i class="fa-solid fa-bolt-lightning mr-1"></i>FitFlow Elite
+                </h1>
+                <p class="text-[9px] font-bold uppercase tracking-[0.3em] text-gray-500 mt-1">Control Terminal</p>
+            </div>
+            <nav class="space-y-2">
+                <p class="text-[10px] uppercase font-black text-gray-500 tracking-wider px-2">Yönlendirme</p>
+                <a href="../" class="flex items-center space-x-3 text-gray-400 hover:text-[#ff5722] hover:bg-orange-50/5 px-4 py-3 rounded-2xl font-bold transition-all w-full text-left">
+                    <i class="fa-solid fa-arrow-left text-lg"></i>
+                    <span>Listeye Geri Dön</span>
+                </a>
+            </nav>
+        </div>
+        <div>
+            <p class="text-[10px] text-gray-600 font-bold">>> EKLEME MODU</p>
+        </div>
+    </div>
+
+    <div class="flex-1 p-8 overflow-y-auto h-screen">
+        
+        <div class="bg-[#11141a] border border-[#1f242e] rounded-[24px] p-6 mb-8 w-full">
+            <span class="text-[10px] font-black text-[#ff5722] uppercase tracking-widest">Yönetim Paneli</span>
+            <h2 class="text-3xl font-black italic tracking-tight text-white mt-1">
+                {% if add %}Fit user Ekle{% else %}Fit user Düzenle{% endif %}
+            </h2>
+        </div>
+
+        <div class="bg-[#11141a] border border-[#1f242e] rounded-[24px] p-8 shadow-xl w-full max-w-4xl">
+            <form {% if has_file_field %}enctype="multipart/form-data" {% endif %}action="{{ form_url }}" method="post" id="{{ opts.model_name }}_form" novalidate>
+                {% csrf_token %}
+                
+                {% if errors %}
+                <div class="mb-6 p-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl text-sm font-bold flex flex-col gap-1">
+                    <div class="flex items-center gap-2 text-red-500">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>Lütfen aşağıdaki hataları düzeltin:</span>
+                    </div>
+                    <ul class="list-disc list-inside text-xs text-gray-400 mt-1 font-medium">
+                        {% for error in adminform.form.non_field_errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <div class="space-y-6">
+                    {% block field_sets %}
+                        {% for fieldset in adminform %}
+                            <div class="space-y-5">
+                                {% if fieldset.name %}
+                                    <h3 class="text-sm font-black text-[#ff5722] uppercase tracking-wider border-b border-[#1f242e] pb-2 mb-4">{{ fieldset.name }}</h3>
+                                {% endif %}
+                                
+                                {% for line in fieldset %}
+                                    {% for field in line %}
+                                        <div class="flex flex-col gap-2 {% if field.errors %}errors{% endif %}">
+                                            <label class="text-xs font-black uppercase tracking-wider text-gray-400 flex items-center gap-1">
+                                                {{ field.field.label }}
+                                                {% if field.field.required %}<span class="text-[#ff5722]">*</span>{% endif %}
+                                            </label>
+                                            
+                                            <div class="relative w-full text-black">
+                                                {{ field.field }}
+                                            </div>
+
+                                            {% if field.errors %}
+                                                <span class="text-xs font-bold text-red-500 mt-1 flex items-center gap-1">
+                                                    <i class="fa-solid fa-circle-exclamation"></i> {{ field.errors|striptags }}
+                                                </span>
+                                            {% endif %}
+                                            
+                                            {% if field.field.help_text %}
+                                                <p class="text-[11px] text-gray-500 font-medium italic mt-1 leading-relaxed">
+                                                    {{ field.field.help_text|safe }}
+                                                </p>
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    {% endblock %}
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-[#1f242e] space-y-4">
+                    <h3 class="text-xs font-black text-[#ff5722] uppercase tracking-wider mb-2">>> Sistem Yetkilendirmesi</h3>
+                    
+                    <div class="flex items-center gap-3 bg-[#171b24] p-4 rounded-xl border border-[#1f242e]">
+                        {{ adminform.form.is_staff }}
+                        <label for="id_is_staff" class="text-xs font-black uppercase tracking-wider text-gray-300 cursor-pointer select-none">
+                            YÖNETİCİ YAP <span class="text-gray-500 font-medium lowercase ml-1">(bu kullanıcı panel kontrolü sağlayabilsin)</span>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center gap-3 bg-[#171b24] p-4 rounded-xl border border-[#1f242e]">
+                        {{ adminform.form.is_superuser }}
+                        <label for="id_is_superuser" class="text-xs font-black uppercase tracking-wider text-gray-300 cursor-pointer select-none">
+                            TAM YETKİLİ YAP <span class="text-gray-500 font-medium lowercase ml-1">(süper kullanıcı yetkilerini ata)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-[#1f242e] flex flex-wrap gap-3">
+                    <button type="submit" name="_save" class="bg-[#ff5722] hover:bg-orange-600 text-white font-black text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl shadow-md transition-all cursor-pointer">Kaydet</button>
+                    <button type="submit" name="_addanother" class="bg-[#1c212c] border border-[#2e3748] hover:bg-[#252b39] text-gray-300 font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl transition-all cursor-pointer">Kaydet ve Başka Birini Ekle</button>
+                    <button type="submit" name="_continue" class="bg-[#1c212c] border border-[#2e3748] hover:bg-[#252b39] text-gray-300 font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl transition-all cursor-pointer">Kaydet ve Düzenlemeye Devam Et</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    input[type="text"], input[type="password"], input[type="email"], input[type="number"], select, textarea {
+        background-color: #fdfdfd !important;
+        border: 1px solid #e2e8f0 !important;
+        color: #1a202c !important;
+        border-radius: 12px !important;
+        padding: 12px 16px !important;
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        transition: all 0.2s ease-in-out !important;
+    }
+    input:focus, select:focus, textarea:focus {
+        border-color: #ff5722 !important;
+        outline: none !important;
+        box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.15) !important;
+    }
+    input[type="checkbox"] {
+        accent-color: #ff5722 !important;
+        width: 18px !important;
+        height: 18px !important;
+        cursor: pointer !important;
+    }
+    .help, .help_text { display: none !important; }
+</style>
+{% endblock %}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Posta Gönderildi | FitFlow Elite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050505;
+            color: #f3f4f6;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ambient-glow {
+            position: absolute;
+            top: -20%; left: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 102, 0.10) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .success-card {
+            background: #0d0d0f;
+            border-radius: 40px;
+            padding: 4rem;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid rgba(0, 255, 102, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <div class="success-card">
+        
+        <div class="w-20 h-20 mx-auto bg-[#1a1a1c] rounded-full flex items-center justify-center mb-8 border border-white/5">
+            <svg class="w-10 h-10 text-[#00ff66]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+
+        <h2 class="text-2xl font-bold tracking-[0.2em] text-white/90 mb-4 uppercase">Gönderim Başarılı</h2>
+        
+        <p class="text-sm text-white/40 leading-relaxed mb-10 tracking-wide">
+            Şifre sıfırlama bağlantısını e-posta adresine gönderdik. Lütfen gelen kutunu (ve gereksiz/spam klasörünü) kontrol et.
+        </p>
+
+        <div class="border-t border-white/5 pt-6">
+            <a href="{% url 'login_page' %}" class="inline-block text-[11px] text-white/30 hover:text-white transition-colors tracking-widest uppercase bg-[#1a1a1c] px-6 py-3 rounded-lg hover:bg-[#1f1f22]">
+                // Giriş Ekranına Dön
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

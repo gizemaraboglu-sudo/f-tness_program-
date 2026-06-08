@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>FitFlow Elite // Add Entity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- AURORA KONSEPTİ DEĞİŞKENLER --- */
+        :root {
+            --bg-deep: #05050a;
+            --glass: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --accent-1: #8b5cf6;
+            --accent-2: #06b6d4;
+            --accent-3: #ec4899;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        
+        body { background-color: var(--bg-deep); color: var(--text-main); overflow-x: hidden; min-height: 100vh; position: relative; }
+
+        /* Hareketli Arka Plan Işıkları */
+        .blob { position: absolute; filter: blur(120px); z-index: -1; opacity: 0.5; animation: float 25s infinite alternate ease-in-out; }
+        .blob-1 { top: 0; right: 0; width: 45vw; height: 45vw; background: var(--accent-1); border-radius: 50%; }
+        .blob-2 { bottom: 0; left: 0; width: 50vw; height: 50vw; background: var(--accent-2); border-radius: 50%; animation-delay: -7s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-10%, 10%); }
+        }
+
+        .layout { display: flex; min-height: 100vh; backdrop-filter: blur(50px); }
+
+        .sidebar {
+            width: 280px; padding: 40px 30px; border-right: 1px solid var(--glass-border);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+        }
+        .logo { font-size: 28px; font-weight: 800; background: linear-gradient(to right, var(--accent-2), var(--accent-1)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 60px; letter-spacing: -1px; }
+        .back-link { display: inline-block; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 14px; transition: 0.3s; }
+        .back-link:hover { color: #fff; transform: translateX(-5px); }
+
+        /* Form Alanı Ana Taşıyıcı */
+        .main { flex: 1; display: flex; justify-content: center; align-items: center; padding: 50px; }
+        
+        .form-container {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 30px; padding: 60px; width: 100%; max-width: 700px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4); position: relative; overflow: hidden;
+        }
+        
+        /* Form Üstündeki Gradient Çizgi */
+        .form-container::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--accent-2), var(--accent-1), var(--accent-3));
+        }
+
+        .form-title { font-size: 32px; font-weight: 800; margin-bottom: 5px; letter-spacing: -1px; }
+        .form-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 40px; }
+
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group.full-width { grid-column: span 2; }
+        
+        .input-group label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-left: 5px; }
+        
+        /* Pill-Shaped Modern Inputlar */
+        .modern-input {
+            background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border);
+            color: #fff; padding: 18px 24px; border-radius: 50px; font-size: 15px;
+            transition: all 0.3s ease; width: 100%; outline: none;
+        }
+        .modern-input:focus {
+            background: rgba(0,0,0,0.5); border-color: var(--accent-1);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15); transform: translateY(-2px);
+        }
+
+        /* Apple Style Toggle Switch */
+        .toggle-group { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 15px 24px; border-radius: 50px; border: 1px solid var(--glass-border); }
+        .toggle-label { font-size: 14px; font-weight: 600; color: #fff; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.1); transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: var(--text-muted); transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); }
+        input:checked + .slider:before { transform: translateX(22px); background-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+        .btn-submit {
+            background: #fff; color: #000; border: none; padding: 20px;
+            border-radius: 50px; font-weight: 800; font-size: 16px; width: 100%;
+            margin-top: 40px; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+        }
+        .btn-submit:hover { background: var(--accent-2); color: #fff; box-shadow: 0 15px 35px rgba(6, 182, 212, 0.4); transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="layout">
+    <div class="sidebar">
+        <div class="logo">FitFlow</div>
+        <a href="kullanici_liste.html" class="back-link">← Back to Users</a>
+    </div>
+
+    <div class="main">
+        <div class="form-container">
+            <h2 class="form-title">Create Identity</h2>
+            <p class="form-sub">Register a new entity to the FitFlow network.</p>
+
+            <form action="#" method="POST" enctype="multipart/form-data">
+                <div class="input-grid">
+                    <div class="input-group full-width">
+                        <label>Email Address</label>
+                        <input type="email" class="modern-input" placeholder="user@fitflow.io" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" class="modern-input" placeholder="John Doe">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" class="modern-input" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Academic Grade</label>
+                        <select class="modern-input">
+                            <option value="11th_grade">11th Grade</option>
+                            <option value="12th_grade">12th Grade</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Completion Rate (%)</label>
+                        <input type="number" class="modern-input" value="0" min="0" max="100">
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Profile Image</label>
+                        <input type="file" class="modern-input" style="padding: 14px 24px; cursor: pointer;">
+                    </div>
+
+                    <div class="toggle-group full-width">
+                        <span class="toggle-label">Set Online Status</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group">
+                        <span class="toggle-label">Staff Access</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group">
+                        <span class="toggle-label">Superuser Role</span>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">INITIALIZE USER</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

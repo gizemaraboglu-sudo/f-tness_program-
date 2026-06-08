@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>FitFlow Elite // Holographic Users</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- AURORA KONSEPTİ VE DEĞİŞKENLER --- */
+        :root {
+            --bg-deep: #05050a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent-1: #8b5cf6; /* Mor */
+            --accent-2: #06b6d4; /* Camgöbeği */
+            --accent-3: #ec4899; /* Pembe */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Arka Plandaki Hareketli Işık Topları (Aurora Efekti) */
+        .blob {
+            position: absolute;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--accent-1); border-radius: 50%; }
+        .blob-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: var(--accent-2); border-radius: 50%; animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: var(--accent-3); border-radius: 50%; animation-delay: -10s; opacity: 0.4; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(10%, 15%) scale(1.2); }
+            100% { transform: translate(-5%, 5%) scale(0.9); }
+        }
+
+        .layout { display: flex; min-height: 100vh; backdrop-filter: blur(40px); }
+
+        /* Modern Yan Menü */
+        .sidebar {
+            width: 280px;
+            padding: 40px 30px;
+            border-right: 1px solid var(--glass-border);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0) 100%);
+            display: flex; flex-direction: column;
+        }
+        .logo {
+            font-size: 28px; font-weight: 800;
+            background: linear-gradient(to right, var(--accent-2), var(--accent-1));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 60px; letter-spacing: -1px;
+        }
+        .nav-item {
+            display: flex; align-items: center; padding: 15px 20px;
+            color: var(--text-muted); text-decoration: none; font-weight: 600;
+            border-radius: 16px; margin-bottom: 10px; transition: 0.4s;
+        }
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255,255,255,0.05); color: #fff;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        /* Ana İçerik */
+        .main { flex: 1; padding: 50px 60px; }
+        
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; }
+        .page-title { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
+        
+        /* Yenilikçi Buton */
+        .btn-glow {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+            color: #fff; text-decoration: none; padding: 14px 28px;
+            border-radius: 30px; font-weight: 600; font-size: 14px;
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+            transition: 0.3s; border: none; cursor: pointer;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 15px 30px rgba(236, 72, 153, 0.5); transform: translateY(-3px);
+        }
+
+        /* Arama Alanı */
+        .search-bar {
+            background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border);
+            padding: 16px 24px; border-radius: 20px; width: 100%; max-width: 500px;
+            color: #fff; font-size: 15px; outline: none; transition: 0.3s;
+            margin-bottom: 40px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .search-bar:focus { border-color: var(--accent-2); box-shadow: 0 0 20px rgba(6, 182, 212, 0.2), inset 0 2px 10px rgba(0,0,0,0.5); }
+
+        /* Havada Asılı Liste Kartları */
+        .user-list { display: flex; flex-direction: column; gap: 15px; }
+        .user-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 25px 30px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; overflow: hidden;
+        }
+        .user-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent-2), var(--accent-1));
+            opacity: 0; transition: 0.4s;
+        }
+        .user-card:hover {
+            transform: translateY(-5px) scale(1.01); background: rgba(255,255,255,0.06);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .user-card:hover::before { opacity: 1; }
+
+        .user-info { display: flex; align-items: center; gap: 20px; }
+        .avatar {
+            width: 50px; height: 50px; border-radius: 15px;
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 18px; color: var(--accent-2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .user-details h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+        .user-details p { font-size: 13px; color: var(--text-muted); }
+        
+        .status-badge {
+            background: rgba(6, 182, 212, 0.1); color: var(--accent-2);
+            padding: 8px 16px; border-radius: 30px; font-size: 12px; font-weight: 600;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        .status-offline { background: rgba(148, 163, 184, 0.1); color: var(--text-muted); border-color: rgba(148, 163, 184, 0.2); }
+    </style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="layout">
+    <div class="sidebar">
+        <div class="logo">FitFlow</div>
+        <a href="#" class="nav-item">Dashboard</a>
+        <a href="#" class="nav-item">Analytics</a>
+        <a href="#" class="nav-item active">Users</a>
+        <a href="#" class="nav-item" style="margin-top: auto; color: #ef4444;">Logout</a>
+    </div>
+
+    <div class="main">
+        <div class="header-top">
+            <h1 class="page-title">User Network</h1>
+            <a href="kullanici_ekle.html" class="btn-glow">+ Add New User</a>
+        </div>
+
+        <input type="text" class="search-bar" placeholder="Search users by name or email...">
+
+        <div class="user-list">
+            <div class="user-card">
+                <div class="user-info">
+                    <div class="avatar">G</div>
+                    <div class="user-details">
+                        <h3>GIZEMARABOGLU@GMAIL.COM</h3>
+                        <p>11th Grade • Superuser</p>
+                    </div>
+                </div>
+                <div class="status-badge status-offline">Offline</div>
+            </div>
+
+            <div class="user-card">
+                <div class="user-info">
+                    <div class="avatar" style="color: var(--accent-3);">O</div>
+                    <div class="user-details">
+                        <h3>OGUZHANBOLAT@GMAIL.COM</h3>
+                        <p>12th Grade • Staff</p>
+                    </div>
+                </div>
+                <div class="status-badge">Online Now</div>
+            </div>
+
+            <div class="user-card">
+                <div class="user-info">
+                    <div class="avatar" style="color: var(--accent-1);">S</div>
+                    <div class="user-details">
+                        <h3>SUDEAVAN@GMAIL.COM</h3>
+                        <p>11th Grade • Member</p>
+                    </div>
+                </div>
+                <div class="status-badge status-offline">Offline</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

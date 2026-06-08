@@ -1,0 +1,117 @@
+{% extends "admin/change_form.html" %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    #content { max-width: 800px; margin: 0 auto; padding: 20px; }
+    
+    /* PREMİUM PROFİL PANELİ */
+    .profile-master-card {
+        background: linear-gradient(180deg, #1a1a1a 0%, #111 100%);
+        border: 1px solid var(--border-color);
+        border-radius: 30px;
+        padding: 50px;
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    .avatar-glow-ring {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto 30px;
+        border-radius: 50%;
+        padding: 5px;
+        background: conic-gradient(from 0deg, var(--neon-orange), #ff9800, var(--neon-orange));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(255, 87, 34, 0.2);
+    }
+
+    #profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: #000;
+        object-fit: cover;
+        border: 4px solid #111;
+        transition: 0.5s transform cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* SWITCH BUTONLARI */
+    .gender-selector-v3 {
+        display: inline-flex;
+        background: #000;
+        padding: 8px;
+        border-radius: 20px;
+        border: 1px solid #333;
+    }
+
+    .switch-btn {
+        padding: 12px 40px;
+        border: none;
+        background: transparent;
+        color: #555;
+        border-radius: 15px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+        transition: 0.3s all;
+    }
+
+    .switch-btn.active-m { background: var(--neon-orange); color: #000; box-shadow: 0 0 15px var(--neon-orange); }
+    .switch-btn.active-f { background: #ff4081; color: #fff; box-shadow: 0 0 15px #ff4081; }
+</style>
+{% endblock %}
+
+{% block form_top %}
+    <div class="profile-master-card">
+        <div class="avatar-glow-ring">
+            <img id="profile-img" src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=male1&backgroundColor=000000" alt="Avatar">
+        </div>
+        
+        <div class="gender-selector-v3">
+            <button type="button" id="m-btn" class="switch-btn active-m" onclick="updateUI('male')">ERKEK</button>
+            <button type="button" id="f-btn" class="switch-btn" onclick="updateUI('female')">KADIN</button>
+        </div>
+        <p style="color: #666; font-size: 13px; margin-top: 20px; font-weight: 500;">
+            KİMLİK TİPİ: <span id="status-text" style="color: var(--neon-orange);">ELITE MALE</span>
+        </p>
+    </div>
+
+    <script>
+        function updateUI(gender) {
+            const img = document.getElementById('profile-img');
+            const mBtn = document.getElementById('m-btn');
+            const fBtn = document.getElementById('f-btn');
+            const status = document.getElementById('status-text');
+            const ring = document.querySelector('.avatar-glow-ring');
+            
+            // Farklılık yaratmak için her tıklamada rastgele bir sayı
+            const seed = Math.floor(Math.random() * 1000);
+
+            if (gender === 'male') {
+                // ERKEK: DiceBear'dan robotik/fütüristik erkek tarzı ikon
+                img.src = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=m${seed}&backgroundColor=0d0d0d`;
+                img.style.transform = "rotate(0deg)";
+                ring.style.background = "conic-gradient(from 0deg, #ff5722, #ff9800, #ff5722)";
+                
+                mBtn.classList.add('active-m');
+                fBtn.classList.remove('active-f');
+                status.innerText = "ELITE MALE";
+                status.style.color = "#ff5722";
+            } else {
+                // KADIN: DiceBear'dan robotik/fütüristik kadın tarzı ikon
+                img.src = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=f${seed}&backgroundColor=0d0d0d&eyes=eyes10,eyes01`;
+                img.style.transform = "rotate(360deg)";
+                ring.style.background = "conic-gradient(from 0deg, #ff4081, #f48fb1, #ff4081)";
+                
+                fBtn.classList.add('active-f');
+                mBtn.classList.remove('active-m');
+                status.innerText = "ELITE FEMALE";
+                status.style.color = "#ff4081";
+            }
+        }
+    </script>
+{% endblock %}

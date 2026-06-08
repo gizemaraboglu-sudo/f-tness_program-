@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>body { background: #0b0b0b; color: white; }</style>
+</head>
+<body class="p-10 flex items-center justify-center min-h-screen">
+    
+    <div class="max-w-2xl w-full">
+        {% if success_message %}
+            <div class="bg-[#111] p-16 rounded-[40px] border border-[#FF6600] text-center animate__animated animate__zoomIn">
+                <div class="text-6xl mb-6">✅</div>
+                <h1 class="text-3xl font-black italic uppercase text-[#FF6600] mb-4">İLETİLDİ!</h1>
+                <p class="text-white/70 text-lg">{{ success_message }}</p>
+                <a href="javascript:history.back()" class="mt-8 inline-block bg-[#FF6600] text-black font-black py-3 px-8 rounded-xl uppercase hover:bg-white transition-all">PANELİME DÖN</a>
+            </div>
+        
+        {% else %}
+            <a href="javascript:history.back()" class="text-red-500 mb-8 block font-bold">← GERİ</a>
+            <h1 class="text-5xl font-black italic uppercase mb-2 text-red-500">SORUN BİLDİR</h1>
+            <p class="text-white/40 mb-10 tracking-widest uppercase text-sm">>> İLETİM KANALI: TEKNİK DESTEK</p>
+
+            <form method="POST" class="bg-[#111] p-8 rounded-[30px] border border-red-500/20">
+                {% csrf_token %}
+                <select name="konu" class="w-full bg-black text-white p-4 rounded-xl border border-white/10 mb-4 focus:border-red-500 outline-none">
+                    <option>Beslenme Planı Hatası</option>
+                    <option>Antrenman Sayacı Hatası</option>
+                    <option>Diğer</option>
+                </select>
+                <textarea name="mesaj" required class="w-full bg-black text-white p-4 rounded-xl border border-white/10 h-40 focus:border-red-500 outline-none transition-all" placeholder="Yaşadığın sorunu detaylıca anlat..."></textarea>
+                <button type="submit" class="w-full mt-6 bg-red-600 text-white font-black py-4 rounded-xl hover:bg-red-700 transition-all uppercase italic">BİLDİRİMİ GÖNDER</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>

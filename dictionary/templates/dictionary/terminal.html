@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow Elite | Terminal Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #FF6600; --bg: #0b0b0b; }
+        
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Arka Plan Görseli ve Karartma */
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.2; /* Arka planı hafifletiyoruz ki yazılar okunsun */
+            z-index: -2;
+        }
+
+        .giant-f {
+            position: fixed;
+            left: -5%; 
+            bottom: -10%;
+            font-size: 60rem; 
+            font-weight: 900;
+            color: rgba(255, 102, 0, 0.03); 
+            z-index: -1;
+            user-select: none;
+            font-style: italic;
+            line-height: 1;
+        }
+
+        .terminal-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 40px rgba(255, 102, 0, 0.2);
+        }
+
+        input, select, textarea {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 15px rgba(255, 102, 0, 0.3);
+            outline: none;
+        }
+
+        .neon-btn {
+            background: white;
+            color: black;
+            font-weight: 900;
+            transition: all 0.4s ease;
+        }
+
+        .neon-btn:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 25px var(--primary);
+        }
+
+        /* YENİ EKLENEN PROFESYONEL DOKUNUŞLAR */
+        .status-dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(255, 102, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0); } }
+    </style>
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="giant-f animate__animated animate__fadeIn">F</div>
+
+    <nav class="p-8 max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-[#FF6600] rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(255,102,0,0.4)]">
+                <span class="text-black font-black text-2xl italic">F</span>
+            </div>
+            <h1 class="text-xl font-black tracking-tighter uppercase">FITFLOW <span class="text-white/40">TERMINAL</span></h1>
+        </div>
+        <a href="/" class="text-[10px] font-bold tracking-[0.3em] text-white/30 hover:text-[#FF6600] transition uppercase">Dashboard'a Dön</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-8 pt-12 pb-24">
+        <div class="terminal-box p-12 rounded-[50px] animate__animated animate__fadeInUp">
+            <div class="mb-10 flex justify-between items-start">
+                <div>
+                    <h2 class="text-5xl font-black italic italic tracking-tighter uppercase mb-2">PROFİL <span class="text-[#FF6600]">YAPILANDIRMA</span></h2>
+                    <p class="text-white/30 font-mono text-xs tracking-widest flex items-center gap-2">
+                        <span class="status-dot bg-[#FF6600]"></span> >> SİSTEME GİRİŞ YAPILDI: {{ fituser_email|upper }} // VERİ GİRİŞİ BEKLENİYOR...
+                    </p>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'plan_page' %}" class="space-y-8">
+                {% csrf_token %}
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-white/40 uppercase tracking-widest ml-4">Güncel Boy (cm)</label>
+                        <input type="number" name="height" placeholder="Örn: 175" class="w-full p-6 rounded-[25px] text-lg font-bold" required>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-white/40 uppercase tracking-widest ml-4">Güncel Kilo (kg)</label>
+                        <input type="number" name="weight" placeholder="Örn: 70" class="w-full p-6 rounded-[25px] text-lg font-bold" required>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-white/40 uppercase tracking-widest ml-4">Hedef Kilo (kg)</label>
+                        <input type="number" name="target_weight" placeholder="Örn: 65" class="w-full p-6 rounded-[25px] text-lg font-bold" required>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-black text-white/40 uppercase tracking-widest ml-4">Aktivite Düzeyi</label>
+                        <select name="activity" class="w-full p-6 rounded-[25px] text-lg font-bold appearance-none" required>
+                            <option value="low">Az Hareketli</option>
+                            <option value="medium">Orta Şekerli</option>
+                            <option value="high">Elite Sporcu</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-white/40 uppercase tracking-widest ml-4">Sağlık Durumu / Alerji / Notlar</label>
+                    <textarea name="health_notes" rows="4" placeholder="Kronik bir rahatsızlığın var mı? (Diz ağrısı, şeker vb.)" class="w-full p-6 rounded-[35px] text-lg font-bold"></textarea>
+                </div>
+
+                <div class="pt-6 flex flex-col gap-4">
+                    <button type="submit" class="neon-btn w-full py-8 rounded-[35px] text-sm tracking-[0.5em] uppercase shadow-2xl">
+                        VERİLERİ ANALİZ ET & LİSTE OLUŞTUR
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 animate__animated animate__fadeIn">
+            <div class="bg-white/5 p-10 rounded-[45px] border border-white/10 hover:border-[#FF6600]/30 transition-all">
+                <h4 class="text-[#FF6600] font-black uppercase text-xs tracking-widest mb-6">Önerilen Egzersiz Planı</h4>
+                <ul class="space-y-4 font-mono text-sm text-white/60">
+                    <li>> 15 Dakika HIIT Isınma</li>
+                    <li>> Bölgesel Kuvvet Antrenmanı</li>
+                    <li>> Günlük 10.000 Adım Hedefi</li>
+                </ul>
+            </div>
+            <div class="bg-white/5 p-10 rounded-[45px] border border-white/10 hover:border-[#FF6600]/30 transition-all">
+                <h4 class="text-[#FF6600] font-black uppercase text-xs tracking-widest mb-6">Önerilen Diyet Makroları</h4>
+                <div class="flex gap-4">
+                    <div class="text-center bg-white/5 p-4 rounded-2xl flex-1">
+                        <p class="text-[9px] text-white/20">Protein</p>
+                        <p class="text-xl font-bold">%40</p>
+                    </div>
+                    <div class="text-center bg-white/5 p-4 rounded-2xl flex-1">
+                        <p class="text-[9px] text-white/20">Karbonhidrat</p>
+                        <p class="text-xl font-bold">%30</p>
+                    </div>
+                    <div class="text-center bg-white/5 p-4 rounded-2xl flex-1">
+                        <p class="text-[9px] text-white/20">Yağ</p>
+                        <p class="text-xl font-bold">%30</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="designer-signature fixed bottom-4 right-4 text-[10px] text-white/20 uppercase tracking-widest">Sistem Mimarı: Gizem Araboğlu</div>
+</body>
+</html>
